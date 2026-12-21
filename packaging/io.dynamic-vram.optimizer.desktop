@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Dynamic VRAM Optimizer
+Comment=Per-game VRAM monitoring and reversible service rules
+Exec=dynamic-vram-optimizer
+Icon=io.dynamic-vram.optimizer
+Categories=System;Monitor;
+Terminal=false
+StartupNotify=true
+StartupWMClass=io.dynamic-vram.optimizer

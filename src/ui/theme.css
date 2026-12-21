@@ -1,0 +1,176 @@
+.dvo {
+    background-color: @background;
+    color: @foreground;
+    font-family: Inter, "Segoe UI", sans-serif;
+    font-size: 13px;
+}
+.dvo headerbar {
+    background: @background;
+    color: @foreground;
+    border-bottom: 1px solid @border;
+    box-shadow: none;
+    min-height: 52px;
+    padding: 0 12px;
+}
+.dvo .workspace { background: @background; }
+.dvo .title { font-size: 26px; font-weight: 700; }
+.dvo .heading { font-size: 15px; font-weight: 700; }
+.dvo .strong { font-weight: 650; }
+.dvo .muted { color: @muted; }
+.dvo .metric-value { font-size: 26px; font-weight: 700; font-feature-settings: "tnum"; }
+
+/* The same insets apply to normal boxes and to virtualized sections. */
+.dvo .page { padding: 24px; }
+.dvo .page-top { padding: 24px 24px 0; }
+.dvo .page-bottom { padding: 16px 24px 24px; }
+.dvo .panel { background: @card; border: 1px solid @border; border-radius: 12px; }
+.dvo .panel-body { padding: 16px; }
+.dvo .panel > .panel-body + .panel-body { padding-top: 0; }
+.dvo .rule-row { border-top: 1px solid @border; padding: 12px 16px; }
+.dvo .panel flowboxchild { padding: 0; }
+.dvo .page-list { background: transparent; color: @foreground; }
+.dvo .page-list > row { padding: 0; background: transparent; }
+.dvo .list-panel-first { margin: 16px 24px 0; }
+.dvo .panel-start, .dvo .list-panel-first { border-radius: 12px 12px 0 0; }
+.dvo .list-panel-row, .dvo .list-panel-last {
+    background: @card;
+    border: 1px solid @border;
+    border-top: none;
+    border-radius: 0;
+    margin: 0 24px;
+}
+.dvo .panel-end, .dvo .list-panel-last { border-radius: 0 0 12px 12px; }
+.dvo .list-panel-last { margin-bottom: 24px; }
+.dvo .list-panel-row:hover { background-color: @secondary; }
+.dvo .table-head { padding: 4px 16px; border-top: 1px solid @border; }
+.dvo .table-row { padding: 8px 16px; font-feature-settings: "tnum"; }
+.dvo scrollbar slider { margin: 0; border: none; background: alpha(@muted, 0.6); }
+.dvo scrollbar slider:hover { background: @muted; }
+.dvo separator { background: @border; min-height: 1px; }
+
+/* Text, icons and focus must stay legible even when the desktop and the
+   application use opposite color schemes. */
+.dvo button, .dvo entry, .dvo spinbutton, .dvo searchentry {
+    background: @card;
+    color: @foreground;
+    border: 1px solid @control_border;
+    border-radius: 8px;
+    box-shadow: none;
+    text-shadow: none;
+    min-height: 34px;
+    padding: 0 12px;
+}
+.dvo button { font-weight: 550; }
+.dvo button > label, .dvo button image, .dvo entry text, .dvo searchentry text, .dvo spinbutton text {
+    color: inherit;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+}
+.dvo entry text, .dvo searchentry text, .dvo spinbutton text {
+    background: transparent;
+    caret-color: @foreground;
+}
+.dvo entry placeholder, .dvo searchentry placeholder, .dvo searchentry image {
+    background: transparent;
+    color: @muted;
+    opacity: 1;
+}
+.dvo button:hover { background: @secondary; border-color: @ring; }
+.dvo button:active, .dvo button.selected { background: @selected; border-color: @ring; }
+.dvo button.flat { background: transparent; border-color: transparent; }
+.dvo button.flat:hover { background: @secondary; }
+.dvo button.flat:active, .dvo button.flat.selected { background: @selected; }
+.dvo button.flat.selected { font-weight: 700; }
+.dvo button.primary { background: @primary; color: @primary_foreground; border-color: @primary; }
+.dvo button.primary:hover { background: @primary_hover; border-color: @primary_hover; }
+.dvo button.primary:active { background: @primary_pressed; border-color: @primary_pressed; }
+.dvo button.danger { background: @destructive; color: white; border-color: @destructive; }
+.dvo button.danger:hover { background: shade(@destructive, 0.9); }
+.dvo button.danger:active { background: shade(@destructive, 0.8); }
+.dvo button.primary > label { color: @primary_foreground; }
+.dvo button.danger > label { color: white; }
+.dvo button:disabled, .dvo button.primary:disabled, .dvo button.danger:disabled,
+.dvo entry:disabled, .dvo spinbutton:disabled, .dvo searchentry:disabled {
+    background: @secondary;
+    color: @muted;
+    border-color: @border;
+    opacity: 1;
+}
+.dvo button:disabled > label, .dvo button:disabled image { color: @muted; opacity: 1; }
+.dvo button:focus-visible, .dvo switch:focus-visible, .dvo dropdown:focus-visible > button,
+.dvo entry:focus-within, .dvo spinbutton:focus-within, .dvo searchentry:focus-within {
+    outline: 2px solid @ring;
+    outline-offset: 2px;
+}
+.dvo .rule-sections { background: @secondary; border-radius: 11px; padding: 4px; }
+.dvo .rule-sections button, .dvo .rule-tabs button {
+    background: transparent;
+    border-color: transparent;
+    color: @muted;
+    padding: 3px 9px;
+}
+.dvo .rule-sections button:hover, .dvo .rule-tabs button:hover {
+    background: @selected;
+    color: @foreground;
+}
+.dvo .rule-sections button.selected {
+    color: @foreground;
+    background: @card;
+    border-color: @border;
+    font-weight: 700;
+}
+.dvo .rule-tabs button { border-radius: 0; border-bottom-width: 2px; min-height: 26px; }
+.dvo .rule-tabs button.selected {
+    border-bottom-color: @foreground;
+    color: @foreground;
+    font-weight: 700;
+}
+.dvo .rule-list .panel-end { margin-bottom: 24px; }
+.dvo .table-head button.flat { padding: 0; border: none; min-height: 30px; }
+.dvo spinbutton { padding: 0; }
+.dvo spinbutton button { padding: 0 8px; min-height: 32px; border: none; border-left: 1px solid @border; border-radius: 0; }
+.dvo spinbutton button:last-child { border-radius: 0 7px 7px 0; }
+.dvo switch { background: @secondary; border-color: @control_border; }
+.dvo switch:checked { background: @primary; border-color: @primary; }
+.dvo switch slider { background: @card; border-color: @ring; box-shadow: none; }
+.dvo switch:checked slider { background: @primary_foreground; border-color: @primary; }
+
+.dvo dropdown > button { padding: 0 12px; font-weight: 400; }
+.dvo dropdown > button row, .dvo dropdown > button row:selected { background: transparent; padding: 0; }
+.dvo dropdown > button:checked { border-color: @ring; background: @secondary; }
+.dvo dropdown > button label, .dvo dropdown > button arrow { color: @foreground; }
+.dvo dropdown > button:disabled label, .dvo dropdown > button:disabled arrow { color: @muted; }
+.dvo dropdown > button arrow { margin-left: 12px; min-width: 12px; min-height: 12px; }
+.dvo dropdown popover > contents {
+    background: @card;
+    border: 1px solid @control_border;
+    border-radius: 10px;
+    padding: 4px;
+    color: @foreground;
+    box-shadow: none;
+}
+.dvo dropdown popover listview { background: transparent; color: @foreground; }
+.dvo dropdown popover row { padding: 8px 10px; border-radius: 6px; color: @foreground; }
+.dvo dropdown popover row:hover { background: @secondary; }
+.dvo dropdown popover row:selected { background: @selected; font-weight: 650; }
+.dvo dropdown popover row:focus-visible { outline: 2px solid @ring; outline-offset: -2px; }
+.dvo dropdown popover row label, .dvo dropdown popover row image { color: @foreground; }
+.dvo dropdown popover row .choice-check { opacity: 0; }
+.dvo dropdown popover row:selected .choice-check { opacity: 1; }
+.dvo .missing-target { min-height: 36px; }
+
+.dvo .badge { background: @secondary; border: 1px solid @border; border-radius: 12px; padding: 3px 8px; }
+.dvo .vip { color: @vip; background: @vip_surface; }
+.dvo .stopped { color: @stop; background: @stop_surface; }
+.dvo .ready { color: @ready; }
+.dvo .error { color: @error_text; }
+
+.dvo .navigation { background: @sidebar; border-right: 1px solid @border; padding: 16px 12px 12px; }
+.dvo .navigation button.flat, .dvo headerbar button.flat {
+    min-width: 16px;
+    min-height: 36px;
+    padding: 0 11px;
+}
+.dvo .navigation button.flat { min-height: 38px; }
+.dvo .navigation .watcher-status { padding: 16px 12px 4px; margin-top: 8px; border-top: 1px solid @border; }
+.dvo .navigation .watcher-status image { -gtk-icon-transform: scale(0.65); }

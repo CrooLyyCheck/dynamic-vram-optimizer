@@ -1,0 +1,10 @@
+/target/
+/tests/*/target/
+/tests/watcher-mock/src/
+/tests/watcher-mock/config-*/
+/tests/watcher-mock/state/
+/tests/watcher-check/test-config-*/
+/tests/watcher-check/launcher-check-*/
+/tests/watcher-check/steam-test-*/
+
+/tests/watcher-mock/packaging/

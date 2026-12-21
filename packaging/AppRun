@@ -1,0 +1,35 @@
+#!/bin/bash
+set -euo pipefail
+
+app_root="${APPDIR:-$(cd "$(dirname "$0")" && pwd)}"
+app="$app_root/usr/bin/dynamic-vram-optimizer"
+use_bundle() {
+    export LD_LIBRARY_PATH="$app_root/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+}
+
+# Launcher hooks should remain lightweight and never need a display or portal.
+for option in "$@"; do
+    case "$option" in --version|--prepare-launch) use_bundle; exec "$app" "$@" ;; esac
+done
+
+# GTK 4.24 fixes high-refresh rendering on the target GPU. A complete GTK
+# 4.14 runtime is included for desktops without a recent GTK installation.
+if [[ "${DVO_BUNDLED_GTK:-0}" != 1 ]] && "$app_root/usr/bin/dvo-host-gtk"; then
+    export XDG_DATA_DIRS="${XDG_DATA_DIRS:-/usr/local/share:/usr/share}:$app_root/usr/share"
+    exec "$app" "$@"
+fi
+use_bundle
+export XDG_DATA_DIRS="$app_root/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+export FONTCONFIG_PATH="$app_root/etc/fonts"
+export GSETTINGS_SCHEMA_DIR="$app_root/usr/share/glib-2.0/schemas"
+# The cache must name the modules inside the current, relocatable FUSE mount.
+cache="$(mktemp "${XDG_RUNTIME_DIR:-/tmp}/dvo-pixbuf.XXXXXXXX")"
+trap 'rm -f -- "$cache"' EXIT
+sed "s|@APPDIR@|$app_root|g" "$app_root/usr/share/dvo/loaders.cache.in" > "$cache"
+export GDK_PIXBUF_MODULE_FILE="$cache"
+# Keep the watcher PID as the native application's PID. Forward lifecycle
+# signals to the worker in case the session manager signals this wrapper.
+"$app" "$@" &
+child=$!
+trap 'kill -TERM "$child" 2>/dev/null || true' TERM INT HUP
+wait "$child"

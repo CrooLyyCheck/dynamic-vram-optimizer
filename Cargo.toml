@@ -1,0 +1,24 @@
+[package]
+default-run = "dynamic-vram-optimizer"
+name = "dynamic-vram-optimizer"
+version = "0.5.6"
+description = "Per-game VRAM monitoring and reversible service rules for Linux"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+gtk = { package = "gtk4", version = "0.10", features = ["v4_14", "gio_v2_80"] }
+async-channel = "2"
+ksni = { version = "0.3", default-features = false, features = ["async-io", "blocking"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libc = "0.2"
+libloading = "0.8"
+rusqlite = { version = "0.37", features = ["bundled"] }
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+opt-level = 2
+strip = "debuginfo"

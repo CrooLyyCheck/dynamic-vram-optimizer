@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<policyconfig>
+  <vendor>Dynamic VRAM Optimizer</vendor>
+  <action id="io.dynamic-vram.optimizer.session">
+    <description>Stop and restore system services for one optimization session</description>
+    <message>Allow UID $(uid) to stop and restore these services once? $(units)</message>
+    <message xml:lang="pl">Zezwolić UID $(uid) na zatrzymanie i przywrócenie usług w jednej sesji? $(units)</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <action id="io.dynamic-vram.optimizer.grant">
+    <description>Allow service control until revoked</description>
+    <message>Allow UID $(uid) to stop and restore these services until revoked? $(units)</message>
+    <message xml:lang="pl">Zezwolić UID $(uid) na zatrzymywanie i przywracanie usług do odwołania? $(units)</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+</policyconfig>
